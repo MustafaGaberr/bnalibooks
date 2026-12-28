@@ -20,7 +20,7 @@ export default function App() {
     <>
       <header className="topbar">
         <div className="container topbar-inner">
-          <a className="brand" href="#top" aria-label="بن علي للكتب">
+          <a className="brand" href="#top" aria-label="د/ بشير بن علي — binalibooks.com">
             <svg
               className="brand-mark"
               viewBox="0 0 32 32"
@@ -41,10 +41,9 @@ export default function App() {
               />
               <path d="M22.5 7.2v8l-2-1.5-2 1.5v-7.1" fill="#B5892E" />
             </svg>
-            <span className="brand-name">بن علي للكتب</span>
           </a>
-          <a className="domain-pill" href="https://bnalibooks.com" dir="ltr">
-            bnalibooks.com
+          <a className="domain-pill" href="https://binalibooks.com" dir="ltr">
+            binalibooks.com
           </a>
         </div>
       </header>
@@ -63,8 +62,9 @@ export default function App() {
               </h1>
 
               <p className="lead">
-                نعمل حالياً على تجهيز «بن علي للكتب» ليمنحك تجربة قراءة عربية
-                حيّة تجمع بين جمال الكتاب الورقي وتفاعلية العالم الرقمي.
+                نعمل حالياً على تجهيز المتجر التفاعلي لمؤلفات د/ بشير بن علي،
+                ليمنحك تجربة قراءة عربية حيّة تجمع بين جمال الكتاب الورقي
+                وتفاعلية العالم الرقمي.
               </p>
 
               <ul className="features" aria-label="ملامح التجربة القادمة">
@@ -85,7 +85,7 @@ export default function App() {
       <footer className="footer">
         <div className="container footer-inner">
           <span>
-            © 2026 بن علي للكتب — <span className="ltr">bnalibooks.com</span>
+            © 2026 د/ بشير بن علي — <span className="ltr">binalibooks.com</span>
           </span>
         </div>
       </footer>

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 
 const TOTAL_PAGES = 3;
-const SITE_URL = 'https://bnalibooks.com';
+const SITE_URL = 'https://binalibooks.com';
 const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
 const NOTES = {
   margin: {
     label: 'ملاحظة تفاعلية — هامش حيّ',
-    text: 'في «بن علي للكتب» لا تُدفن الشروح في آخر الكتاب، بل تظهر بجوار الفقرة فور لمسها لتبقى مسترسلاً في القراءة.',
+    text: 'في الكتب التفاعلية لا تُدفن الشروح في آخر الكتاب، بل تظهر بجوار الفقرة فور لمسها لتبقى مسترسلاً في القراءة.',
   },
   journey: {
     label: 'ملاحظة تفاعلية — حوار تفاعلي',
@@ -139,7 +139,7 @@ export default function InteractiveBook() {
 
                 <div className="cover-body">
                   <div className="cover-rule" aria-hidden="true" />
-                  <h2 className="cover-title">بن علي للكتب</h2>
+                  <h2 className="cover-title">د/ بشير بن علي</h2>
                   <p className="cover-subtitle">عيّنة من تجربة القراءة التفاعلية</p>
                 </div>
 
@@ -209,7 +209,7 @@ export default function InteractiveBook() {
                 <div className="colophon">
                   <h2 className="colophon-title">نراك قريباً</h2>
                   <span className="colophon-domain" dir="ltr">
-                    bnalibooks.com
+                    binalibooks.com
                   </span>
                   <p className="colophon-text">
                     نستعد لفتح أبواب المتجر وتقديم إصداراتنا التفاعلية الأولى.
