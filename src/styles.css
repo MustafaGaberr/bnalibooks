@@ -221,6 +221,51 @@ html, body {
   box-shadow: 0 8px 20px -12px rgba(59, 38, 22, 0.35);
 }
 
+.social-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.social-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--espresso);
+  background-color: rgba(250, 246, 238, 0.88);
+  border: 1px solid var(--gold-line);
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-btn svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+a.social-btn:hover {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--espresso-dark);
+  transform: translateY(-2px);
+}
+
+a.social-btn:focus-visible {
+  outline: 2px solid var(--espresso);
+  outline-offset: 3px;
+}
+
+.social-btn-static {
+  cursor: default;
+  opacity: 0.78;
+}
+
 /* Mobile refinements */
 @media (max-width: 640px) {
   .hero {
@@ -272,5 +317,13 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   .content {
     animation: none;
+  }
+
+  .social-btn {
+    transition: none;
+  }
+
+  a.social-btn:hover {
+    transform: none;
   }
 }
