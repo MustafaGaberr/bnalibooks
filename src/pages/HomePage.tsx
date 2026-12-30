@@ -11,7 +11,8 @@ import { HeroCarousel3D } from '../components/HeroCarousel3D';
 import { FeaturedBookshelfSection } from '../components/FeaturedBookshelfSection';
 import { BookSamplerSection } from '../components/BookSamplerSection';
 import { ChapterSpreadReader } from '../components/ChapterSpreadReader';
-import { formatArabicDate } from '../utils/format';
+import { ArticlesCarousel } from '../components/ArticlesCarousel';
+import { ContactCtaSection } from '../components/ContactCtaSection';
 
 const CONSULTING_PILLARS = [
   {
@@ -45,7 +46,6 @@ const PRACTICE_DOMAINS = [
 
 export function HomePage() {
   const { state, subscribeLeadMagnet } = useStore();
-  const [leadName, setLeadName] = useState('');
   const [leadEmail, setLeadEmail] = useState('');
   const [leadDone, setLeadDone] = useState(false);
 
@@ -55,9 +55,8 @@ export function HomePage() {
   const handleLeadSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!leadEmail.trim()) return;
-    subscribeLeadMagnet(leadEmail, leadName, 'فصل مجاني — الصفحة الرئيسية');
+    subscribeLeadMagnet(leadEmail, '', 'الفصل الأول المجاني');
     setLeadDone(true);
-    setLeadName('');
     setLeadEmail('');
   };
 
@@ -123,6 +122,38 @@ export function HomePage() {
             </div>
             <ChapterSpreadReader bookTitle={flagship.title} pages={flagship.sampleSpreadPages} />
           </div>
+
+          <div className="wrap">
+            <div className="free-chapter-strip">
+              <div className="free-chapter-copy">
+                <h3>اقرأ الفصل الأول كاملاً مجاناً</h3>
+                <p>يصلك مباشرة على بريدك الإلكتروني.</p>
+              </div>
+              {leadDone ? (
+                <div className="free-chapter-done">
+                  <span>تم التسجيل بنجاح.</span>
+                  <Link to={`/reader/${state.settings.leadMagnetBookSlug}`} className="btn btn-gold btn-sm">
+                    افتح الفصل الأول
+                  </Link>
+                </div>
+              ) : (
+                <form className="free-chapter-form" onSubmit={handleLeadSubmit}>
+                  <input
+                    type="email"
+                    required
+                    dir="ltr"
+                    aria-label="البريد الإلكتروني"
+                    placeholder="name@company.sa"
+                    value={leadEmail}
+                    onChange={(e) => setLeadEmail(e.target.value)}
+                  />
+                  <button type="submit" className="btn btn-gold">
+                    إرسال
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
         </section>
       )}
 
@@ -155,77 +186,11 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* INSIGHTS & LEAD MAGNET */}
-      <section className="band band-alt paper-grain">
-        <div className="wrap insights-lead-grid">
-          <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '1.4rem', flexWrap: 'wrap', gap: '0.75rem' }}>
-              <div>
-                <h2 style={{ fontSize: 'clamp(1.7rem, 2.5vw, 2.25rem)' }}>المقالات</h2>
-              </div>
-              <Link to="/insights" className="text-link">جميع المقالات</Link>
-            </div>
+      {/* ARTICLES CAROUSEL */}
+      <ArticlesCarousel articles={state.articles} />
 
-            <div className="article-list">
-              {state.articles.slice(0, 3).map((art) => (
-                <Link key={art.id} to={`/insights/${art.slug}`} className="article-card">
-                  <div className="article-meta">
-                    <span className="badge badge-gold">{art.category}</span>
-                    <span>{art.readTime}</span>
-                    <span>{formatArabicDate(art.publishedAt)}</span>
-                  </div>
-                  <h3>{art.title}</h3>
-                  <p>{art.excerpt}</p>
-                </Link>
-              ))}
-            </div>
-          </div>
-
-          <div className="lead-magnet-box">
-            <h3>اقرأ الفصل الأول مجاناً</h3>
-            <p>
-              سجّل بريدك الإلكتروني للحصول على الفصل الأول من «هندسة النمو المؤسسي» والمقالات الجديدة.
-            </p>
-            {leadDone ? (
-              <div style={{ padding: '1rem', borderRadius: 'var(--radius-sm)', background: 'rgba(197,160,89,0.18)', border: '1px solid var(--gold)', display: 'grid', gap: '0.65rem' }}>
-                <strong>تم تسجيل بريدك الإلكتروني.</strong>
-                <Link to={`/reader/${state.settings.leadMagnetBookSlug}`} className="btn btn-gold btn-sm" style={{ width: 'fit-content' }}>
-                  افتح الفصل الأول
-                </Link>
-              </div>
-            ) : (
-              <form onSubmit={handleLeadSubmit} style={{ display: 'grid', gap: '0.85rem' }}>
-                <div className="field">
-                  <label htmlFor="lm-name" style={{ color: 'var(--paper)' }}>الاسم</label>
-                  <input
-                    id="lm-name"
-                    type="text"
-                    placeholder="محمد القحطاني"
-                    value={leadName}
-                    onChange={(e) => setLeadName(e.target.value)}
-                  />
-                </div>
-                <div className="field">
-                  <label htmlFor="lm-email" style={{ color: 'var(--paper)' }}>البريد الإلكتروني</label>
-                  <input
-                    id="lm-email"
-                    type="email"
-                    required
-                    dir="ltr"
-                    style={{ textAlign: 'right' }}
-                    placeholder="name@company.sa"
-                    value={leadEmail}
-                    onChange={(e) => setLeadEmail(e.target.value)}
-                  />
-                </div>
-                <button type="submit" className="btn btn-gold btn-lg" style={{ width: '100%' }}>
-                  إرسال الفصل
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
+      {/* MINIMAL CONTACT CTA */}
+      <ContactCtaSection />
     </main>
   );
 }

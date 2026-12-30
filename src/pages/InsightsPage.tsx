@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatArabicDate } from '../utils/format';
+import { generateArticlePlaceholderSvg } from '@/utils/articleCoverArt';
 
 export function InsightsPage() {
   const { slug } = useParams();
@@ -86,19 +87,33 @@ export function InsightsPage() {
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(310px, 1fr))', gap: '1.25rem' }}>
-            {filtered.map((art) => (
-              <Link key={art.id} to={`/insights/${art.slug}`} className="article-card">
-                <div className="article-meta">
-                  <span className="badge badge-gold">{art.category}</span>
-                  <span>{art.readTime}</span>
-                </div>
-                <h3>{art.title}</h3>
-                <p>{art.excerpt}</p>
-                <span style={{ fontSize: '0.82rem', color: 'var(--ink-muted)', marginTop: 'auto' }}>
-                  {formatArabicDate(art.publishedAt)}
-                </span>
-              </Link>
-            ))}
+            {filtered.map((art) => {
+              const imgSrc =
+                art.coverImage ||
+                generateArticlePlaceholderSvg({
+                  title: art.title,
+                  category: art.category,
+                  coverTone: art.coverTone,
+                });
+              return (
+                <article key={art.id} className="article-carousel-card">
+                  <Link to={`/insights/${art.slug}`} className="article-card-link">
+                    <div className="article-card-media img-frame">
+                      <img src={imgSrc} alt={art.title} loading="lazy" />
+                    </div>
+                    <div className="article-card-body">
+                      <div className="article-meta">
+                        <span className="badge badge-gold">{art.category}</span>
+                        <span>{art.readTime}</span>
+                      </div>
+                      <h3>{art.title}</h3>
+                      <p>{art.excerpt}</p>
+                      <span className="article-card-date">{formatArabicDate(art.publishedAt)}</span>
+                    </div>
+                  </Link>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>

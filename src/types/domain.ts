@@ -148,6 +148,8 @@ export interface ClientReport {
   customHtml?: string;
 }
 
+export type ArticleTone = 'emerald' | 'navy' | 'sand' | 'espresso' | 'slate';
+
 export interface Article {
   id: string;
   slug: string;
@@ -156,6 +158,8 @@ export interface Article {
   excerpt: string;
   readTime: string;
   publishedAt: string;
+  coverImage?: string;
+  coverTone?: ArticleTone;
   body: string[];
 }
 

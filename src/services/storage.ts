@@ -1,7 +1,7 @@
 import type { AppState } from '../types/domain';
 import { INITIAL_STATE } from '../data/seedData';
 
-const STORAGE_KEY = 'binalibooks_spa_state_v1';
+const STORAGE_KEY = 'binalibooks_spa_state_v2';
 
 /**
  * Local persistence layer mirroring the future REST API contract
