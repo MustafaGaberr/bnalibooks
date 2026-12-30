@@ -1,0 +1,415 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--bar);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: clip;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+h1, h2, h3, h4, p, figure, blockquote {
+  margin: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-editorial);
+  text-wrap: balance;
+  line-height: 1.28;
+  font-weight: 700;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button, a, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button, a {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: var(--container);
+  margin-inline: auto;
+}
+
+.wrap-narrow {
+  width: min(92%, 1020px);
+  margin-inline: auto;
+}
+
+/* Subtle archival paper texture using lightweight inline SVG noise */
+.paper-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.paper-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.36;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.065'/%3E%3C/svg%3E");
+}
+
+/* Buttons — tactile press scale(0.96), exact transition properties */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 46px;
+  padding: 0.65em 1.45em;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  transition-property: background-color, color, border-color, transform, box-shadow;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 6px rgba(18, 41, 39, 0.14), 0 8px 18px rgba(18, 41, 39, 0.12);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--espresso);
+  box-shadow: 0 4px 12px rgba(59, 38, 22, 0.2), 0 12px 24px rgba(59, 38, 22, 0.14);
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink-deep);
+  box-shadow: 0 2px 6px rgba(165, 128, 56, 0.18), 0 8px 20px rgba(165, 128, 56, 0.14);
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: #d3b16d;
+}
+
+.btn-outline {
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: transparent;
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: rgba(18, 41, 39, 0.05);
+}
+
+.btn-outline-light {
+  border: 1px solid var(--line-dark);
+  color: var(--paper);
+  background: transparent;
+}
+
+.btn-outline-light:hover:not(:disabled) {
+  background: rgba(250, 246, 238, 0.1);
+  border-color: var(--gold-soft);
+}
+
+.btn-sm {
+  min-height: 40px;
+  padding: 0.45em 1.05em;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  min-height: 52px;
+  padding: 0.78em 1.8em;
+  font-size: 1rem;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+  padding-block: 0.35em;
+  border-bottom: 1px solid var(--gold);
+  transition-property: color, border-color;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease);
+}
+
+.text-link:hover {
+  color: var(--gold-deep);
+  border-color: var(--ink);
+}
+
+.text-link-light {
+  color: var(--gold-soft);
+  border-color: rgba(229, 209, 164, 0.5);
+}
+
+.text-link-light:hover {
+  color: var(--paper);
+  border-color: var(--gold);
+}
+
+/* Circular icon control */
+.icon-circle {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: rgba(255, 253, 248, 0.7);
+  transition-property: background-color, color, border-color, transform;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease);
+  flex: none;
+}
+
+.icon-circle:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.icon-circle:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.icon-circle-dark {
+  border-color: var(--line-dark);
+  color: var(--paper);
+  background: rgba(250, 246, 238, 0.06);
+}
+
+.icon-circle-dark:hover:not(:disabled) {
+  background: var(--gold);
+  color: var(--ink-deep);
+  border-color: var(--gold);
+}
+
+/* Section headers */
+.section-rule {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+  margin-bottom: 0.85rem;
+}
+
+.section-rule::before,
+.section-rule::after {
+  content: '';
+  width: 1.8rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.65;
+}
+
+.section-rule-start::after {
+  display: none;
+}
+
+.section-rule-light {
+  color: var(--gold-soft);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.22em 0.7em;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.badge-ink {
+  background: rgba(18, 41, 39, 0.08);
+  color: var(--ink);
+}
+
+.badge-gold {
+  background: rgba(197, 160, 89, 0.18);
+  color: #6f521a;
+}
+
+.badge-ok {
+  background: rgba(27, 94, 67, 0.12);
+  color: var(--emerald-ok);
+}
+
+.badge-crimson {
+  background: rgba(140, 45, 35, 0.12);
+  color: var(--crimson);
+}
+
+/* Form elements */
+.field {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--paper-card);
+  color: var(--ink);
+  font-size: 0.95rem;
+  transition-property: border-color, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease);
+}
+
+.field textarea {
+  min-height: 112px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--gold-deep);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.22);
+}
+
+.field-hint {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.field-error {
+  font-size: 0.82rem;
+  color: var(--crimson);
+  font-weight: 500;
+}
+
+/* Image edge depth */
+.img-frame {
+  outline: 1px solid oklch(0 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  z-index: 120;
+  inset-block-start: -100px;
+  inset-inline-start: 20px;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  inset-block-start: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Print protection for protected reader pages */
+@media print {
+  body.reader-print-blocked * {
+    display: none !important;
+  }
+  body.reader-print-blocked::after {
+    content: 'الطباعة محظورة لحماية حقوق الملكية الفكرية — منصة BIN ALI BOOKS';
+    display: block;
+    padding: 48px;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 20px;
+    text-align: center;
+    color: #122927;
+  }
+}

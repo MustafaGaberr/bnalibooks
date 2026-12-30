@@ -1,0 +1,51 @@
+:root {
+  /* Palette — Editorial Saudi Executive */
+  --paper: #faf6ee;
+  --paper-alt: #f2eadf;
+  --paper-card: #fffdf8;
+  --paper-deep: #e8decb;
+
+  --ink: #122927;
+  --ink-deep: #0b1c1b;
+  --ink-soft: #2e4845;
+  --ink-muted: #5a6f6c;
+
+  --espresso: #3b2616;
+  --espresso-soft: #593b25;
+
+  --gold: #c5a059;
+  --gold-deep: #a58038;
+  --gold-soft: #e5d1a4;
+  --gold-wash: rgba(197, 160, 89, 0.14);
+
+  --crimson: #8c2d23;
+  --emerald-ok: #1b5e43;
+
+  --line: rgba(18, 41, 39, 0.14);
+  --line-strong: rgba(18, 41, 39, 0.24);
+  --line-dark: rgba(250, 246, 238, 0.18);
+  --line-dark-soft: rgba(250, 246, 238, 0.1);
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Amiri', Georgia, serif;
+  --font-latin: 'Montserrat', 'IBM Plex Sans Arabic', sans-serif;
+
+  /* Layout */
+  --bar: clamp(72px, 5.8vw, 88px);
+  --container: min(92%, 1380px);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.72, 0.2, 1);
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layered Transparent Elevation Shadows */
+  --shadow-sm: 0 1px 2px rgba(18, 41, 39, 0.05), 0 4px 12px rgba(18, 41, 39, 0.06);
+  --shadow-md: 0 2px 6px rgba(18, 41, 39, 0.06), 0 14px 32px rgba(18, 41, 39, 0.09);
+  --shadow-lg: 0 6px 18px rgba(18, 41, 39, 0.1), 0 28px 60px rgba(18, 41, 39, 0.14);
+  --shadow-book: 0 10px 20px rgba(24, 15, 8, 0.22), 0 24px 44px rgba(18, 41, 39, 0.18);
+}

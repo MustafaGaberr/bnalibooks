@@ -1,0 +1,379 @@
+/* Interactive 3D Pulling-Out Bookshelf (beui-bookshelf) */
+.beui-shelf-frame {
+  position: relative;
+  width: 100%;
+  direction: ltr;
+  touch-action: pan-y;
+  clip-path: inset(0);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.beui-shelf-frame.can-overflow {
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+
+.beui-shelf-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+}
+
+.beui-shelf-list {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  width: 0;
+  list-style: none;
+  padding: 0;
+  perspective: 1600px;
+  perspective-origin: 0 50%;
+}
+
+.beui-book-li {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-style: preserve-3d;
+}
+
+.beui-book-inset {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+.beui-book-inset.no-pointer {
+  pointer-events: none;
+}
+
+.beui-book-3d {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transform-style: preserve-3d;
+}
+
+.beui-book-hit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  outline: none;
+}
+
+.beui-book-shadow {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  display: block;
+  background: radial-gradient(closest-side, rgba(18, 28, 24, 0.44), rgba(18, 28, 24, 0));
+}
+
+.beui-book-shade {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: #000;
+}
+
+.beui-book-spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 2px;
+  padding-block: 14px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.beui-spine-cloth {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.28),
+    rgba(255, 255, 255, 0.14) 28%,
+    rgba(255, 255, 255, 0) 55%,
+    rgba(0, 0, 0, 0.22)
+  );
+}
+
+.beui-spine-rule-top,
+.beui-spine-rule-bottom {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.beui-spine-rule-top {
+  top: 8px;
+}
+
+.beui-spine-rule-bottom {
+  bottom: 8px;
+}
+
+.beui-spine-author {
+  position: relative;
+  max-height: 30%;
+  min-height: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.beui-spine-title {
+  position: relative;
+  margin-top: 12px;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: var(--font-editorial);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.beui-book-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  border-radius: 2px 3px 3px 2px;
+  padding: 20px;
+  text-align: right;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.beui-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.beui-cover-fallback-title {
+  position: relative;
+  font-family: var(--font-editorial);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.beui-cover-fallback-author {
+  position: relative;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.beui-cover-hinge {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.35),
+    rgba(255, 255, 255, 0.1) 3%,
+    rgba(0, 0, 0, 0.12) 5%,
+    rgba(0, 0, 0, 0) 9%
+  );
+}
+
+.beui-book-li:has(.beui-book-hit:focus-visible) .beui-book-spine,
+.beui-book-li:has(.beui-book-hit:focus-visible) .beui-book-cover {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* Executive Walnut & Brass Shelf Ledge + Active Book Bar */
+.shelf-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.shelf-sound-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  background: var(--paper-card);
+  transition-property: background-color, color, border-color, transform;
+  transition-duration: 180ms;
+  transition-timing-function: var(--ease);
+}
+
+.shelf-sound-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--paper-alt);
+}
+
+.shelf-sound-btn:active {
+  transform: scale(0.96);
+}
+
+.shelf-showcase {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.shelf-base-rail {
+  width: min(100%, 820px);
+  height: 12px;
+  margin-top: -16px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #5d4029 0%, #3b2616 55%, #24160c 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(197, 160, 89, 0.5),
+    0 12px 24px rgba(36, 22, 12, 0.22);
+  position: relative;
+  z-index: 0;
+}
+
+.shelf-active-bar {
+  width: min(100%, 820px);
+  min-height: 98px;
+  margin-top: 1.4rem;
+  padding: 1.15rem 1.45rem;
+  border-radius: var(--radius-md);
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.shelf-active-meta {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 200px;
+  flex: 1;
+}
+
+.shelf-active-title {
+  font-family: var(--font-editorial);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.shelf-active-title:hover {
+  color: var(--gold-deep);
+}
+
+.shelf-active-price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 0.1rem;
+}
+
+.shelf-active-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.shelf-format-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--paper-alt);
+}
+
+.shelf-format-pill button {
+  min-height: 34px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition-property: background-color, color, box-shadow;
+  transition-duration: 160ms;
+}
+
+.shelf-format-pill button.active {
+  background: var(--paper-card);
+  color: var(--ink);
+  box-shadow: 0 1px 4px rgba(18, 41, 39, 0.12);
+}
+
+.shelf-empty-prompt {
+  width: 100%;
+  text-align: center;
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+}
+
+@media (max-width: 680px) {
+  .shelf-base-rail {
+    margin-top: -10px;
+  }
+  .shelf-active-bar {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 1.1rem;
+  }
+  .shelf-active-meta {
+    justify-items: center;
+  }
+  .shelf-active-actions {
+    justify-content: center;
+  }
+}

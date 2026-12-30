@@ -1,0 +1,182 @@
+/* Executive Admin Control Panel (6 Modules) */
+.admin-shell {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 265px minmax(0, 1fr);
+  background: #f4efe6;
+  color: var(--ink);
+}
+
+.admin-shell > div {
+  min-width: 0;
+}
+
+.admin-sidebar {
+  background: var(--ink-deep);
+  color: var(--paper);
+  padding: 1.4rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.admin-nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.admin-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(250, 246, 238, 0.8);
+  text-align: start;
+  transition-property: background-color, color;
+  transition-duration: 160ms;
+}
+
+.admin-nav-btn:hover {
+  background: rgba(250, 246, 238, 0.08);
+  color: var(--paper);
+}
+
+.admin-nav-btn.active {
+  background: rgba(197, 160, 89, 0.2);
+  color: var(--gold-soft);
+  font-weight: 700;
+  border-inline-start: 3px solid var(--gold);
+}
+
+.admin-main {
+  padding: clamp(1.2rem, 3vw, 2.2rem);
+  overflow-x: auto;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.admin-header h1 {
+  font-size: 1.75rem;
+}
+
+.admin-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.admin-kpi-card {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-kpi-card span {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.admin-kpi-card b {
+  display: block;
+  font-family: var(--font-editorial);
+  font-size: 1.8rem;
+  margin-top: 0.2rem;
+}
+
+.admin-table-wrap {
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 660px;
+  font-size: 0.9rem;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 0.85rem 1rem;
+  text-align: start;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.admin-table th {
+  background: var(--paper);
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.admin-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-mobile-tabs {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-main {
+    width: 100%;
+    overflow-x: hidden;
+  }
+  .admin-kpi-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-kpi-card {
+    padding: 0.9rem 1rem;
+  }
+  .admin-kpi-card b {
+    font-size: 1.4rem;
+  }
+  .admin-sidebar {
+    display: none;
+  }
+  .admin-mobile-tabs {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding: 0.8rem 1rem;
+    background: var(--ink-deep);
+    scrollbar-width: none;
+  }
+  .admin-mobile-tabs button {
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 0 0.85rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(250, 246, 238, 0.82);
+    border: 1px solid rgba(250, 246, 238, 0.16);
+  }
+  .admin-mobile-tabs button.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--ink-deep);
+  }
+}
